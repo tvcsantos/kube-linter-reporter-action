@@ -1,6 +1,6 @@
 <!-- markdownlint-disable MD013 MD033 MD041 -->
 
-![KubeLinter Reporter Action banner: a crowded terminal log turns into a tidy report](docs/images/banner.svg)
+![KubeLinter Reporter Action banner: a Kubernetes manifest with a flagged line turns into a tidy report](docs/images/banner.svg)
 
 <p align="center">
   <a href="https://github.com/tvcsantos/kube-linter-reporter-action/actions/workflows/ci.yml"><img alt="Build status" src="https://img.shields.io/github/actions/workflow/status/tvcsantos/kube-linter-reporter-action/ci.yml?branch=main&amp;label=build"></a>
