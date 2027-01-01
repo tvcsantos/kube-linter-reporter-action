@@ -56,7 +56,7 @@ permissions:
 
 - name: Report the results
   if: ${{ !cancelled() }}
-  uses: tvcsantos/kube-linter-reporter-action@v3
+  uses: tvcsantos/kube-linter-reporter-action@v4
   with:
     file: kube-linter.json
 ```
