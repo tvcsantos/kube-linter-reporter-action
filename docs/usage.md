@@ -90,7 +90,7 @@ that exceed GitHub's size limit are shortened, with a note saying so.
 
 ## Inputs
 
-See the [inputs table](../README.md#inputs) in the README.
+See the [inputs table](../README.md#inputs) in the readme.
 
 ## Troubleshooting
 

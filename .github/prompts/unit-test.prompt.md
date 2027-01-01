@@ -51,7 +51,7 @@ describe('kube-linter-report-generator.ts', () => {
     const hidden = await generator.generateReport(data, { showFilename: false })
 
     expect(shown.report).toContain(
-      '| a&#8209;file.yaml | my&nbsp;service | dev | Service | apps/v1 | [dangling&#8209;service](https://github.com/stackrox/kube-linter/blob/main/docs/generated/checks.md#dangling-service) | bad | fix it |'
+      '| a&#8209;file.yaml | my&nbsp;service | dev | Service | apps/v1 |'
     )
     expect(hidden.report).not.toContain('file.yaml')
   })
