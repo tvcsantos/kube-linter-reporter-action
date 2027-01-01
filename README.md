@@ -1,107 +1,125 @@
-[kube-linter]: https://github.com/stackrox/kube-linter
-[test-badge]: https://github.com/tvcsantos/kube-linter-reporter-action/actions/workflows/test.yml/badge.svg
+<!-- markdownlint-disable MD013 MD033 MD041 -->
+
+![KubeLinter Reporter Action banner: a crowded terminal log turns into a tidy report](docs/images/banner.svg)
+
+<p align="center">
+  <a href="https://github.com/tvcsantos/kube-linter-reporter-action/actions/workflows/ci.yml"><img alt="Build status" src="https://img.shields.io/github/actions/workflow/status/tvcsantos/kube-linter-reporter-action/ci.yml?branch=main&amp;label=build"></a>
+  <a href="https://github.com/tvcsantos/kube-linter-reporter-action/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/tvcsantos/kube-linter-reporter-action"></a>
+  <a href="./LICENSE"><img alt="MIT license" src="https://img.shields.io/github/license/tvcsantos/kube-linter-reporter-action"></a>
+</p>
+<!-- markdownlint-enable MD013 MD033 MD041 -->
 
 # KubeLinter Reporter Action
 
-![test workflow][test-badge]
+KubeLinter Reporter Action is a GitHub Action that turns
+[KubeLinter](https://github.com/stackrox/kube-linter) results into a readable
+report on your pull requests.
 
-## Overview
+![A pull request comment titled "Invalid Kubernetes manifests found!" with a table listing the problems in each manifest](docs/images/pr_comment_error_example.png)
 
-This action aims to provide support for generating reports for [KubeLinter][kube-linter], a static analysis tool that
-checks Kubernetes YAML files and Helm charts to ensure the applications represented in them adhere to best practices.
+## Motivation
 
-Several output modes are supported depending on the user input and if the action is run on a pull request:
+KubeLinter checks Kubernetes YAML files and Helm charts against best practices,
+but in a workflow its findings end up in the log. To read them you have to open
+the run, pick the failed job and scroll through the output.
 
-- `pr-comment` - report will be added as a comment on PR.
-- `check` - report will be added in a GitHub check.
-- `summary` - report will be added as a summary.
+This action puts those findings where your team is already looking: in a pull
+request comment, a check or the workflow summary.
 
-### Examples
+## Key features
 
-Below we illustrate examples of expected outputs depending on the report mode.
+- **See what's wrong and how to fix it.** Each row names the resource, explains
+  the problem, suggests a remediation and links to the KubeLinter check.
+- **Choose where each report appears.** Post a comment for reviewers, add a pass
+  or fail check beside your other checks, or write a summary on the workflow
+  run. You can use several at once.
+- **Keep the conversation tidy.** The newest comment replaces the previous one,
+  so nobody acts on old results.
+- **Decide when a problem should stop the work.** Start by only showing
+  problems, then let the same report fail the run once you're ready.
 
-#### Mode `pr-comment`
+## Quick start
 
-> ℹ️ By default when the action runs with `pr-comment` mode in a non pull-request context this mode will be ignored and
-> if no additional mode was provided we will produce a report using `check` mode .
-
-When running in `pr-comment` mode in case of no errors found you will get a comment in you pull request that should look
-as follows
-
-![pr-comment-ok](docs/images/pr_comment_ok_example.png)
-
-If errors are found then a nice table will appear in a form of pull request comment highlighting all the important
-details for the report as in the example below
-
-![pr-comment-error](docs/images/pr_comment_error_example.png)
-
-#### Mode `check`
-
-When running in `check` mode a GitHub check will be created to add the report. In case of no errors found your check
-will succeed, and you will get something as follows
-
-![check-ok](docs/images/check_ok_example.png)
-
-If errors are found, the GitHub check will fail, and you will obtain the following
-
-![check-error](docs/images/check_error_example.png)
-
-#### Mode `summary`
-
-When running in `summary` mode a summary will be created with the following if no errors are found
-
-![summary-ok](docs/images/summary_ok_example.png)
-
-And in case of errors with the following
-
-![summary-error](docs/images/summary_error_example.png)
-
-## Changelog
-
-All notable changes to this project are documented in [`CHANGELOG.md`](CHANGELOG.md).
-
-## Usage example
+Save KubeLinter's JSON results to a file, then pass that file to the action. The
+job needs permission to write checks and pull request comments.
 
 ```yaml
-on:
-  push:
-    branches:
-      - main
-
-jobs:
-  build:
-    name: Build 
-    runs-on: ubuntu-latest
-    steps:
-      - name: Do KubeLinter report
-        uses: tvcsantos/kube-linter-reporter-action@v3
-        with:
-          file: /path/to/kube-linter/results/file.json
+permissions:
+  contents: read
+  checks: write
+  pull-requests: write
 ```
 
-### Inputs
+```yaml
+- name: Run KubeLinter
+  run: kube-linter lint --format json manifests/ > kube-linter.json
 
-<!-- markdownlint-disable MD033 -->
+- name: Report the results
+  if: ${{ !cancelled() }}
+  uses: tvcsantos/kube-linter-reporter-action@v3
+  with:
+    file: kube-linter.json
+```
 
-| Input                   | Type         | Required | Default Value                                                                                 | Description                                                                                                                                         |
-|-------------------------|--------------|----------|-----------------------------------------------------------------------------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------|
-| `file`                  | String       | Yes      | -                                                                                             | Path to `KubeLinter` `JSON` results file.                                                                                                           |
-| `show-filename`         | Boolean      | No       | `true`                                                                                        | Show references to filenames that have errors in the report.                                                                                        |
-| `modes`                 | List\<Enum\> | No       | <ul><li>`pr-comment, check` - on a PR context</li><li>`check` - on a non PR context</li></ul> | Report output mode. <ul><li>`pr-comment`</li><li>`check`</li><li>`summary`</li></ul>Multiple output modes can be provided using a multi-line input. |
-| `token`                 | Token        | No       | `${{ github.token }}`                                                                         | Your GitHub token.                                                                                                                                  |
-| `fail-on-error`         | Boolean      | No       | `false`                                                                                       | Fail the action if errors are found on the report.                                                                                                  |
-| `comment-pr-on-success` | Boolean      | No       | `true`                                                                                        | Comment on PR even if there are no findings.                                                                                                        |
+Pull requests get a comment and a check, and everything else gets a check. Where
+to go next:
 
-<!-- markdownlint-enable MD033 -->
+- [See a complete workflow](./docs/usage.md#example-workflow)
+- [Choose where reports appear](./docs/usage.md#report-modes) and see an example
+  of each
+- [Look up every setting](./docs/usage.md#inputs)
+- [Fix missing comments or checks](./docs/usage.md#troubleshooting)
 
-### Outputs
+## Development
 
-No outputs available.
+You'll need Git and [Node.js](https://nodejs.org/) 24 or later.
+
+### Set up the project
+
+```sh
+git clone https://github.com/tvcsantos/kube-linter-reporter-action.git
+cd kube-linter-reporter-action
+npm ci
+```
+
+### Test and build
+
+```sh
+npm run format:check
+npm run lint
+npm run ci-test
+npm run bundle
+```
+
+The last command formats the project and rebuilds `dist/`, the code GitHub runs.
+Commit `dist/` whenever it changes, because CI compares it with the source.
+
+### Run locally
+
+Preview a report from the sample results on your computer.
+
+```sh
+cp .env.example .env
+touch report.md
+GITHUB_STEP_SUMMARY=report.md npm run local-action
+```
+
+Open `report.md` to see the report. Each run adds to the end of the file, so
+delete it when you're done and leave it out of your commits. To try other
+settings, edit your `.env` file.
+
+See the [maintainer guide](./docs/maintaining.md#publish-a-release) for
+releases. Past changes are listed in the [changelog](./CHANGELOG.md).
+
+This project is based on the
+[Tool Reporter Action Template](https://github.com/tvcsantos/tool-reporter-action-template).
+
+## Contributing
+
+Thanks for helping improve KubeLinter Reporter Action! Before you get started,
+take a look at our [contributing guide](./CONTRIBUTING.md) and
+[Code of Conduct](./CODE_OF_CONDUCT.md).
 
 ## License
 
-This project is released under the [MIT License](LICENSE.md).
-
-## Contributions
-
-Contributions are welcome! See [Contributor's Guide](CONTRIBUTING.md).
+KubeLinter Reporter Action is available under the [MIT License](./LICENSE).

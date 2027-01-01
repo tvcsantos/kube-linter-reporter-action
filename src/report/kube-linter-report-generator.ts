@@ -1,10 +1,10 @@
-import { ReportLine } from '../model/report-line'
-import { ReportResult } from '../model/report-result'
-import { ReportGenerator } from './report-generator'
-import { ReportProperties } from './report-properties'
-import { noBreak } from '../utils/utils'
-import { KubeLinterResult, ReportsProperties } from '../model/kube-linter'
-import { TextBuilder } from './text-builder'
+import { ReportLine } from '../model/report-line.js'
+import { ReportResult } from '../model/report-result.js'
+import { ReportGenerator } from './report-generator.js'
+import { ReportProperties } from './report-properties.js'
+import { noBreak } from '../utils/utils.js'
+import { KubeLinterResult, ReportsProperties } from '../model/kube-linter.js'
+import { TextBuilder } from './text-builder.js'
 
 const HEADER = (showFilename: boolean): string =>
   `${
@@ -16,9 +16,7 @@ const SUCCESS_COMMENT =
   '# :white_check_mark: KubeLinter - All Kubernetes manifests are valid!'
 const FAIL_COMMENT = '# :x: KubeLinter - Invalid Kubernetes manifests found!'
 
-export class KubeLinterReportGenerator
-  implements ReportGenerator<KubeLinterResult>
-{
+export class KubeLinterReportGenerator implements ReportGenerator<KubeLinterResult> {
   private constructor() {}
 
   private makeCheckLink(checkName: string): string {

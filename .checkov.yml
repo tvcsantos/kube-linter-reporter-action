@@ -1,0 +1,10 @@
+# See: https://www.checkov.io/1.Welcome/Quick%20Start.html
+
+compact: true
+quiet: true
+skip-path:
+  - coverage
+  - node_modules
+skip-check:
+  # The release workflow takes a dry-run input
+  - CKV_GHA_7

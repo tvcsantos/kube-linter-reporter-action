@@ -5,9 +5,7 @@
       "description": "Indicates when services do not have any associated deployments.",
       "remediation": "Confirm that your service's selector correctly matches the labels on one of your deployments.",
       "scope": {
-        "objectKinds": [
-          "Service"
-        ]
+        "objectKinds": ["Service"]
       },
       "template": "dangling-service"
     },
@@ -16,9 +14,7 @@
       "description": "Indicates when deployments use the deprecated serviceAccount field.",
       "remediation": "Use the serviceAccountName field instead. If you must specify serviceAccount, ensure values for serviceAccount and serviceAccountName match.",
       "scope": {
-        "objectKinds": [
-          "DeploymentLike"
-        ]
+        "objectKinds": ["DeploymentLike"]
       },
       "template": "deprecated-service-account-field"
     },
@@ -27,15 +23,11 @@
       "description": "Alert on deployments with docker.sock mounted in containers. ",
       "remediation": "Ensure the Docker socket is not mounted inside any containers by removing the associated  Volume and VolumeMount in deployment yaml specification. If the Docker socket is mounted inside a container it could allow processes running within  the container to execute Docker commands which would effectively allow for full control of the host.",
       "scope": {
-        "objectKinds": [
-          "DeploymentLike"
-        ]
+        "objectKinds": ["DeploymentLike"]
       },
       "template": "host-mounts",
       "params": {
-        "dirs": [
-          "docker.sock$"
-        ]
+        "dirs": ["docker.sock$"]
       }
     },
     {
@@ -43,15 +35,11 @@
       "description": "Indicates when containers do not drop NET_RAW capability",
       "remediation": "NET_RAW makes it so that an application within the container is able to craft raw packets, use raw sockets, and bind to any address. Remove this capability in the containers under containers security contexts.",
       "scope": {
-        "objectKinds": [
-          "DeploymentLike"
-        ]
+        "objectKinds": ["DeploymentLike"]
       },
       "template": "verify-container-capabilities",
       "params": {
-        "forbiddenCapabilities": [
-          "NET_RAW"
-        ]
+        "forbiddenCapabilities": ["NET_RAW"]
       }
     },
     {
@@ -59,9 +47,7 @@
       "description": "Check that duplicate named env vars aren't passed to a deployment like.",
       "remediation": "Confirm that your DeploymentLike doesn't have duplicate env vars names.",
       "scope": {
-        "objectKinds": [
-          "DeploymentLike"
-        ]
+        "objectKinds": ["DeploymentLike"]
       },
       "template": "duplicate-env-var"
     },
@@ -70,9 +56,7 @@
       "description": "Indicates when objects use a secret in an environment variable.",
       "remediation": "Do not use raw secrets in environment variables. Instead, either mount the secret as a file or use a secretKeyRef. Refer to https://kubernetes.io/docs/concepts/configuration/secret/#using-secrets for details.",
       "scope": {
-        "objectKinds": [
-          "DeploymentLike"
-        ]
+        "objectKinds": ["DeploymentLike"]
       },
       "template": "env-var",
       "params": {
@@ -85,9 +69,7 @@
       "description": "Alert on pods/deployment-likes with sharing host's IPC namespace",
       "remediation": "Ensure the host's IPC namespace is not shared.",
       "scope": {
-        "objectKinds": [
-          "DeploymentLike"
-        ]
+        "objectKinds": ["DeploymentLike"]
       },
       "template": "host-ipc"
     },
@@ -96,9 +78,7 @@
       "description": "Alert on pods/deployment-likes with sharing host's network namespace",
       "remediation": "Ensure the host's network namespace is not shared.",
       "scope": {
-        "objectKinds": [
-          "DeploymentLike"
-        ]
+        "objectKinds": ["DeploymentLike"]
       },
       "template": "host-network"
     },
@@ -107,9 +87,7 @@
       "description": "Alert on pods/deployment-likes with sharing host's process namespace",
       "remediation": "Ensure the host's process namespace is not shared.",
       "scope": {
-        "objectKinds": [
-          "DeploymentLike"
-        ]
+        "objectKinds": ["DeploymentLike"]
       },
       "template": "host-pid"
     },
@@ -118,10 +96,7 @@
       "description": "Indicates when deployments or services are using port names that are violating specifications.",
       "remediation": "Ensure that port naming is in conjunction with the specification. For more information, please look at the Kubernetes Service specification on this page: https://kubernetes.io/docs/reference/_print/#ServiceSpec. And additional information about IANA Service naming can be found on the following page: https://www.rfc-editor.org/rfc/rfc6335.html#section-5.1.",
       "scope": {
-        "objectKinds": [
-          "DeploymentLike",
-          "Service"
-        ]
+        "objectKinds": ["DeploymentLike", "Service"]
       },
       "template": "target-port"
     },
@@ -130,17 +105,11 @@
       "description": "Indicates when a deployment-like object is running a container with an invalid container image",
       "remediation": "Use a container image with a specific tag other than latest.",
       "scope": {
-        "objectKinds": [
-          "DeploymentLike"
-        ]
+        "objectKinds": ["DeploymentLike"]
       },
       "template": "latest-tag",
       "params": {
-        "BlockList": [
-          ".*:(latest)$",
-          "^[^:]*$",
-          "(.*/[^:]+)$"
-        ]
+        "BlockList": [".*:(latest)$", "^[^:]*$", "(.*/[^:]+)$"]
       }
     },
     {
@@ -148,9 +117,7 @@
       "description": "Indicates when deployment selectors fail to match the pod template labels.",
       "remediation": "Confirm that your deployment selector correctly matches the labels in its pod template.",
       "scope": {
-        "objectKinds": [
-          "DeploymentLike"
-        ]
+        "objectKinds": ["DeploymentLike"]
       },
       "template": "mismatching-selector"
     },
@@ -159,9 +126,7 @@
       "description": "Indicates when deployments with multiple replicas fail to specify inter-pod anti-affinity, to ensure that the orchestrator attempts to schedule replicas on different nodes.",
       "remediation": "Specify anti-affinity in your pod specification to ensure that the orchestrator attempts to schedule replicas on different nodes. Using podAntiAffinity, specify a labelSelector that matches pods for the deployment, and set the topologyKey to kubernetes.io/hostname. Refer to https://kubernetes.io/docs/concepts/scheduling-eviction/assign-pod-node/#inter-pod-affinity-and-anti-affinity for details.",
       "scope": {
-        "objectKinds": [
-          "DeploymentLike"
-        ]
+        "objectKinds": ["DeploymentLike"]
       },
       "template": "anti-affinity",
       "params": {
@@ -173,9 +138,7 @@
       "description": "Indicates when objects use deprecated API versions under extensions/v1beta.",
       "remediation": "Migrate using the apps/v1 API versions for the objects. Refer to https://kubernetes.io/blog/2019/07/18/api-deprecations-in-1-16/ for details.",
       "scope": {
-        "objectKinds": [
-          "Any"
-        ]
+        "objectKinds": ["Any"]
       },
       "template": "disallowed-api-obj",
       "params": {
@@ -188,9 +151,7 @@
       "description": "Indicates when containers are running without a read-only root filesystem.",
       "remediation": "Set readOnlyRootFilesystem to true in the container securityContext.",
       "scope": {
-        "objectKinds": [
-          "DeploymentLike"
-        ]
+        "objectKinds": ["DeploymentLike"]
       },
       "template": "read-only-root-fs"
     },
@@ -199,9 +160,7 @@
       "description": "Indicates when pods reference a service account that is not found.",
       "remediation": "Create the missing service account, or refer to an existing service account.",
       "scope": {
-        "objectKinds": [
-          "DeploymentLike"
-        ]
+        "objectKinds": ["DeploymentLike"]
       },
       "template": "non-existent-service-account"
     },
@@ -210,9 +169,7 @@
       "description": "Indicates when a PodDisruptionBudget has a maxUnavailable value that will always prevent disruptions of pods created by related deployment-like objects.",
       "remediation": "Change the PodDisruptionBudget to have maxUnavailable set to a value greater than 0. Refer to https://kubernetes.io/docs/tasks/run-application/configure-pdb/ for more information.",
       "scope": {
-        "objectKinds": [
-          "PodDisruptionBudget"
-        ]
+        "objectKinds": ["PodDisruptionBudget"]
       },
       "template": "pdb-max-unavailable"
     },
@@ -221,9 +178,7 @@
       "description": "Indicates when a PodDisruptionBudget sets a minAvailable value that will always prevent disruptions of pods created by related deployment-like objects.",
       "remediation": "Change the PodDisruptionBudget to have minAvailable set to a number lower than the number of replicas in the related deployment-like objects. Refer to https://kubernetes.io/docs/tasks/run-application/configure-pdb/ for more information.",
       "scope": {
-        "objectKinds": [
-          "PodDisruptionBudget"
-        ]
+        "objectKinds": ["PodDisruptionBudget"]
       },
       "template": "pdb-min-available"
     },
@@ -232,9 +187,7 @@
       "description": "Alert on containers of allowing privilege escalation that could gain more privileges than its parent process.",
       "remediation": "Ensure containers do not allow privilege escalation by setting allowPrivilegeEscalation=false, privileged=false and removing CAP_SYS_ADMIN capability. See https://kubernetes.io/docs/tasks/configure-pod-container/security-context/ for more details.",
       "scope": {
-        "objectKinds": [
-          "DeploymentLike"
-        ]
+        "objectKinds": ["DeploymentLike"]
       },
       "template": "privilege-escalation-container"
     },
@@ -243,9 +196,7 @@
       "description": "Indicates when deployments have containers running in privileged mode.",
       "remediation": "Do not run your container as privileged unless it is required.",
       "scope": {
-        "objectKinds": [
-          "DeploymentLike"
-        ]
+        "objectKinds": ["DeploymentLike"]
       },
       "template": "privileged"
     },
@@ -254,9 +205,7 @@
       "description": "Indicates when containers are not set to runAsNonRoot.",
       "remediation": "Set runAsUser to a non-zero number and runAsNonRoot to true in your pod or container securityContext. Refer to https://kubernetes.io/docs/tasks/configure-pod-container/security-context/ for details.",
       "scope": {
-        "objectKinds": [
-          "DeploymentLike"
-        ]
+        "objectKinds": ["DeploymentLike"]
       },
       "template": "run-as-non-root"
     },
@@ -265,9 +214,7 @@
       "description": "Alert on deployments with sensitive host system directories mounted in containers",
       "remediation": "Ensure sensitive host system directories are not mounted in containers by removing those Volumes and VolumeMounts.",
       "scope": {
-        "objectKinds": [
-          "DeploymentLike"
-        ]
+        "objectKinds": ["DeploymentLike"]
       },
       "template": "host-mounts",
       "params": {
@@ -288,9 +235,7 @@
       "description": "Indicates when deployments expose port 22, which is commonly reserved for SSH access.",
       "remediation": "Ensure that non-SSH services are not using port 22. Confirm that any actual SSH servers have been vetted.",
       "scope": {
-        "objectKinds": [
-          "DeploymentLike"
-        ]
+        "objectKinds": ["DeploymentLike"]
       },
       "template": "ports",
       "params": {
@@ -303,9 +248,7 @@
       "description": "Alert on deployments specifying unsafe sysctls that may lead to severe problems like wrong behavior of containers",
       "remediation": "Ensure container does not allow unsafe allocation of system resources by removing unsafe sysctls configurations. For more details see https://kubernetes.io/docs/tasks/administer-cluster/sysctl-cluster/ https://docs.docker.com/engine/reference/commandline/run/#configure-namespaced-kernel-parameters-sysctls-at-runtime.",
       "scope": {
-        "objectKinds": [
-          "DeploymentLike"
-        ]
+        "objectKinds": ["DeploymentLike"]
       },
       "template": "unsafe-sysctls",
       "params": {
@@ -323,9 +266,7 @@
       "description": "Indicates when containers do not have CPU requests and limits set.",
       "remediation": "Set CPU requests and limits for your container based on its requirements. Refer to https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/#requests-and-limits for details.",
       "scope": {
-        "objectKinds": [
-          "DeploymentLike"
-        ]
+        "objectKinds": ["DeploymentLike"]
       },
       "template": "cpu-requirements",
       "params": {
@@ -339,9 +280,7 @@
       "description": "Indicates when containers do not have memory requests and limits set.",
       "remediation": "Set memory requests and limits for your container based on its requirements. Refer to https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/#requests-and-limits for details.",
       "scope": {
-        "objectKinds": [
-          "DeploymentLike"
-        ]
+        "objectKinds": ["DeploymentLike"]
       },
       "template": "memory-requirements",
       "params": {
