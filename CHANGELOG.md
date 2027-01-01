@@ -8,6 +8,30 @@ and this project adheres to
 
 <!-- Next Version Placeholder -->
 
+## [4.0.0](https://github.com/tvcsantos/kube-linter-reporter-action/compare/v3.0.0...v4.0.0) - 2027-01-01
+
+### 📝 Documentation
+
+- Adapt banner to kubelinter
+  ([a71ac63](https://github.com/tvcsantos/kube-linter-reporter-action/commit/a71ac630b65e001051bdac4c0f91cbde22fcdfcc))
+- Fix lint errors reported by super-linter
+  ([f707801](https://github.com/tvcsantos/kube-linter-reporter-action/commit/f707801058f9e222f04315cd0eda28a11a6a6a2c))
+- Make banner tagline cover all report modes
+  ([6fad809](https://github.com/tvcsantos/kube-linter-reporter-action/commit/6fad809449a4d1cf4e893cc5e57fb7121cadba68))
+- Move inputs and outputs to the readme
+  ([644010c](https://github.com/tvcsantos/kube-linter-reporter-action/commit/644010c650f62f0fb2e7769ff8f3d8b966c1a9aa))
+
+### 🤖 Build
+
+- Update to node 24 and sync with tool-reporter-action-template
+  ([01731a1](https://github.com/tvcsantos/kube-linter-reporter-action/commit/01731a1d598556f077d4df5685a45a7d7eb56225))
+
+### 📦 Chores
+
+- Update cached licenses
+  ([dfbf6ed](https://github.com/tvcsantos/kube-linter-reporter-action/commit/dfbf6ed6fdf973f70eda7c63882fe80d540dab15))
+  (licenses)
+
 ## [3.0.0] - 2023-03-02
 
 ### Changed
