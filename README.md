@@ -67,8 +67,23 @@ to go next:
 - [See a complete workflow](./docs/usage.md#example-workflow)
 - [Choose where reports appear](./docs/usage.md#report-modes) and see an example
   of each
-- [Look up every setting](./docs/usage.md#inputs)
+- [Look up every setting](#inputs)
 - [Fix missing comments or checks](./docs/usage.md#troubleshooting)
+
+## Inputs
+
+| Input                   | Required | Default                                          | Description                                             |
+| ----------------------- | -------- | ------------------------------------------------ | ------------------------------------------------------- |
+| `file`                  | Yes      |                                                  | Path to the KubeLinter JSON results file                |
+| `modes`                 | No       | See [report modes](./docs/usage.md#report-modes) | Where the report appears, one mode per line             |
+| `show-filename`         | No       | `true`                                           | Show the name of the file each problem was found in     |
+| `comment-pr-on-success` | No       | `true`                                           | Comment on the pull request even when nothing was found |
+| `fail-on-error`         | No       | `false`                                          | Fail the workflow step when the report contains errors  |
+| `token`                 | No       | The workflow's token, `${{ github.token }}`      | Token used to post comments and checks                  |
+
+## Outputs
+
+This action has no outputs.
 
 ## Development
 

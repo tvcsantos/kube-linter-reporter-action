@@ -90,16 +90,7 @@ that exceed GitHub's size limit are shortened, with a note saying so.
 
 ## Inputs
 
-| Input                   | Required | Default                                     | Description                                             |
-| ----------------------- | -------- | ------------------------------------------- | ------------------------------------------------------- |
-| `file`                  | Yes      |                                             | Path to the KubeLinter JSON results file                |
-| `modes`                 | No       | See [report modes](#report-modes)           | Where the report appears, one mode per line             |
-| `show-filename`         | No       | `true`                                      | Show the name of the file each problem was found in     |
-| `comment-pr-on-success` | No       | `true`                                      | Comment on the pull request even when nothing was found |
-| `fail-on-error`         | No       | `false`                                     | Fail the workflow step when the report contains errors  |
-| `token`                 | No       | The workflow's token, `${{ github.token }}` | Token used to post comments and checks                  |
-
-The action has no outputs.
+See the [inputs table](../README.md#inputs) in the README.
 
 ## Troubleshooting
 
