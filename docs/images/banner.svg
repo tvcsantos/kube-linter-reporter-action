@@ -9,7 +9,7 @@
       <text x="72" y="140">KubeLinter</text>
       <text x="72" y="210">Reporter Action</text>
     </g>
-    <text x="74" y="266" font-size="28" fill="#a5bce0">Findings right on your pull request.</text>
+    <text x="74" y="266" font-size="24" fill="#a5bce0">Clear reports for your Kubernetes manifests.</text>
   </g>
 
   <!-- Kubernetes manifest -->
